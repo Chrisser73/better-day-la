@@ -322,6 +322,7 @@ static class SelfTest
             form.S = new Settings { Section = 2, Input = "xbox" }; form.Render().Dispose(); int zl = 34 + 2 * 50 + 53 + 67 + 34;
             Action<string, int> mouse = (m, x) => typeof(LauncherForm).GetMethod(m, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(form, new object[] { new System.Windows.Forms.MouseEventArgs(System.Windows.Forms.MouseButtons.Left, 1, x, zl, 0) });
             mouse("OnMouseMove", 700); mouse("OnMouseDown", 646); int mid = form.S.ZoomSpeed; mouse("OnMouseMove", 2000); int far = form.S.ZoomSpeed; mouse("OnMouseUp", 2000); form.Render().Dispose(); mouse("OnMouseDown", 830);
+            Check("Version: the file has the one the window shows", System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(LauncherForm).Assembly.Location).FileVersion == Release.Version);
             Check("Zoom Speed: saved, limited, drag, reset", zk == 220 && zh == 500 && mid == 280 && far == 500 && form.S.ZoomSpeed == 100 && form.S.LookSpeed == 100);
         }
         Check("Look Speed: saved and limited", kept == 170 && high == 300 && low == 50 && new Settings().LookSpeed == 100);

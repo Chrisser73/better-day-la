@@ -223,8 +223,8 @@ Copy `BetterDayLA-Launcher.exe` from the [latest release](https://github.com/Chr
 ### 3. Add the HD textures (optional)
 
 1. Back up the folders `texture` and `textureL` from the game folder.
-2. Download `BetterDayLA-Textures-1.zip` and `BetterDayLA-Textures-2.zip` from the [latest release](https://github.com/Chrisser73/better-day-la/releases).
-3. Unpack both into the game folder and replace all files.
+2. Download `BetterDayLA-Textures.zip` from the [latest release](https://github.com/Chrisser73/better-day-la/releases).
+3. Unpack it into the game folder and replace all files.
 
 For sharper menus, texts and faces, also download `BetterDayLA-Menus.zip` and unpack it into the game folder. It works with or without the HD textures and only adds the new folder `int8x6-hd`, the original files stay as they are. The launcher uses it on its own, **Setup Check** shows whether it is there.
 

@@ -9,6 +9,14 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly: System.Reflection.AssemblyTitle("Better Day LA Launcher")]
+[assembly: System.Reflection.AssemblyProduct("Better Day LA")]
+[assembly: System.Reflection.AssemblyVersion(Release.Version)]
+[assembly: System.Reflection.AssemblyFileVersion(Release.Version)]
+
+/// <summary>The same number as the tag of the release on GitHub. Shown in the launcher and in the properties of the file.</summary>
+static class Release { public const string Version = "1.0.0"; }
+
 /// <summary>Draws with the game's own art: hand-drawn font, road signs, check boxes.</summary>
 public static class Art
 {
@@ -401,6 +409,7 @@ public class LauncherForm : Form
         if (S.Setup != "") Art.Text(g, missing ? "!" : "ok", 350, 453, missing ? 24 : 16, missing ? Art.Yellow : Art.Dim, StringAlignment.Far);
         MenuRow(g, "std", Art.SignCurve, "Defaults", 480, 25, () => { S = new Settings { Section = S.Section, Setup = S.Setup }; SetFormat(Settings.FormatOf(screen.Width, screen.Height)); });
         MenuRow(g, "end", Art.SignEnd, "Quit", 521, 25, Close);
+        Art.Text(g, "v" + Release.Version, 350, 535, 16, Art.Dim, StringAlignment.Far);
 
         string[] formats = { "16:10", "16:9", "4:3" };
         bool bars = format != Settings.FormatOf(screen.Width, screen.Height);
