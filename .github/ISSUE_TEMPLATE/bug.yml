@@ -1,0 +1,184 @@
+name: Bug report
+description: Something crashes, looks wrong or does not work
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping! The more exactly I can repeat it, the sooner I can fix it. For a controller that is not detected, please use the controller form.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: And what did you expect instead? Screenshots and videos can be dropped in here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I repeat it?
+      placeholder: |
+        1. Start level 1 with Continue
+        2. Take the AK and switch to first person
+        3. Jump and shoot
+    validations:
+      required: true
+
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+
+  - type: input
+    id: launcher
+    attributes:
+      label: Launcher version
+      description: Small number next to Quit in the launcher
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Game version
+      description: Only 1.1.0 US is supported. Setup Check in the launcher tells you whether you have it.
+      placeholder: 1.1.0 US
+    validations:
+      required: true
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - Launcher, not in the game
+        - Main menu
+        - Level 1
+        - Level 2
+        - Level 3
+        - Level 4
+        - Level 5
+        - Level 6
+        - Level 7
+        - Level 8
+        - Level 9
+        - In every level
+        - Not sure (please describe it below)
+    validations:
+      required: true
+
+  - type: input
+    id: place
+    attributes:
+      label: Place, mission or cutscene
+      placeholder: On the beach, right after the first cutscene
+
+  - type: input
+    id: weapon
+    attributes:
+      label: Weapon or item in your hands
+      placeholder: AK, crowbar, nail clippers, empty hands
+
+  - type: dropdown
+    id: doing
+    attributes:
+      label: What were you doing?
+      description: You can choose several
+      multiple: true
+      options:
+        - Walking or standing
+        - Shooting or using an item
+        - Punching
+        - Jumping
+        - Flying or landing (Hero Mode)
+        - Swimming
+        - Looking through the sniper scope
+        - Watching a cutscene
+        - Saving or loading
+        - Using a menu or the F8 panel
+        - Photo mode
+
+  - type: dropdown
+    id: cheats
+    attributes:
+      label: Which cheats and experimental options were on?
+      description: You can choose several. Also count the ones you turned on in the game with F8.
+      multiple: true
+      options:
+        - Everything off
+        - First Person
+        - Swimming
+        - Hero Mode
+        - Shockwave
+        - Play As (another character)
+        - Open Hotel
+        - Invincibility
+        - Unlimited Ammo
+        - All Weapons
+        - All Levels
+        - One Hit Kills
+        - Freeze All
+        - Super Jump
+        - Run Faster
+        - Big Heads
+        - Super Punch
+        - Moon Gravity
+        - Giants
+        - Tiny People
+    validations:
+      required: true
+
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input
+      options:
+        - Keyboard and mouse
+        - Xbox controller
+        - DualShock 4 (PS4)
+        - DualSense (PS5)
+        - Switch Pro
+        - Switch 2 Pro
+        - Steam Controller
+        - 8BitDo
+        - Another controller
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Your settings
+      description: Open `launcher.ini` in the game folder with Notepad and paste everything here. It contains all settings of the launcher and nothing personal.
+      render: ini
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Windows and graphics card
+      placeholder: Windows 11, RTX 5070
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      description: Tick what is true, it is fine to leave some open
+      options:
+        - label: Setup Check in the launcher shows no problem
+        - label: It also happens with all cheats and experimental options off
+        - label: It also happens without the launcher, started with `BadDayLA.exe`
+        - label: It also happens after loading another saved game
+        - label: I use the HD textures (`BetterDayLA-Textures.zip`)
+        - label: I use the HD menus (`BetterDayLA-Menus.zip`)
+        - label: I use other mods (please name them above)
