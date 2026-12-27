@@ -31,6 +31,7 @@ body:
     attributes:
       label: How often does it happen?
       options:
+        - Please choose
         - Every time
         - Sometimes
         - Only once so far
@@ -60,6 +61,7 @@ body:
     attributes:
       label: Level
       options:
+        - Please choose
         - Launcher, not in the game
         - Main menu
         - Level 1
@@ -142,6 +144,7 @@ body:
     attributes:
       label: Input
       options:
+        - Please choose
         - Keyboard and mouse
         - Xbox controller
         - DualShock 4 (PS4)
