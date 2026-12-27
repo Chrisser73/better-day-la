@@ -1,0 +1,68 @@
+name: Question or idea
+description: Ask something or suggest an improvement
+body:
+  - type: markdown
+    attributes:
+      value: Something is broken? Then please use the bug report. For installation questions, have a look at the [guide](https://github.com/Chrisser73/better-day-la#installation) first.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - Please choose
+        - Question
+        - Improvement of something that is already there
+        - New feature
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      description: You can choose several
+      multiple: true
+      options:
+        - Installation
+        - Launcher
+        - Controllers and buttons
+        - Picture and graphics
+        - HD textures, menus and HUD
+        - First Person
+        - Hero Mode
+        - Swimming
+        - Cheats
+        - Saved games
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea
+      description: For an idea, tell me also what it would make better. Pictures and links to examples help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried so far?
+      description: Only for questions
+
+  - type: input
+    id: launcher
+    attributes:
+      label: Launcher version
+      description: Small number next to Quit in the launcher
+      placeholder: v1.0.0
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I looked through the README and the open issues
+          required: true
